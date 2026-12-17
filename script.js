@@ -5,7 +5,7 @@
 const instruments = {
     guitar: {
         name: "Guitarra",
-        emoji: "🎸",
+        icon: "guitar",
         meta: "6 cuerdas · EADGBE",
         strings: [
             { name: "E", note: "E2", frequency: 82.41, label: "6ª" },
@@ -18,7 +18,7 @@ const instruments = {
     },
     bass: {
         name: "Bajo",
-        emoji: "🎸",
+        icon: "bass",
         meta: "4 cuerdas · EADG",
         strings: [
             { name: "E", note: "E1", frequency: 41.20, label: "4ª" },
@@ -29,7 +29,7 @@ const instruments = {
     },
     ukulele: {
         name: "Ukelele",
-        emoji: "🏝️",
+        icon: "ukulele",
         meta: "4 cuerdas · GCEA",
         strings: [
             { name: "G", note: "G4", frequency: 392.00, label: "4ª" },
@@ -40,7 +40,7 @@ const instruments = {
     },
     banjo: {
         name: "Banjo",
-        emoji: "🪕",
+        icon: "banjo",
         meta: "5 cuerdas · Open G",
         strings: [
             { name: "G", note: "G4", frequency: 392.00, label: "5ª" },
@@ -52,7 +52,7 @@ const instruments = {
     },
     violin: {
         name: "Violín",
-        emoji: "🎻",
+        icon: "violin",
         meta: "4 cuerdas · GDAE",
         strings: [
             { name: "G", note: "G3", frequency: 196.00, label: "4ª" },
@@ -63,7 +63,7 @@ const instruments = {
     },
     viola: {
         name: "Viola",
-        emoji: "🎻",
+        icon: "viola",
         meta: "4 cuerdas · CGDA",
         strings: [
             { name: "C", note: "C3", frequency: 130.81, label: "4ª" },
@@ -74,7 +74,7 @@ const instruments = {
     },
     cello: {
         name: "Violonchelo",
-        emoji: "🎻",
+        icon: "cello",
         meta: "4 cuerdas · CGDA",
         strings: [
             { name: "C", note: "C2", frequency: 65.41, label: "4ª" },
@@ -85,7 +85,7 @@ const instruments = {
     },
     contrabass: {
         name: "Contrabajo",
-        emoji: "🎻",
+        icon: "contrabass",
         meta: "4 cuerdas · EADG",
         strings: [
             { name: "E", note: "E1", frequency: 41.20, label: "4ª" },
@@ -280,7 +280,7 @@ function renderInstrumentGrid() {
         card.type = "button";
         card.className = `inst-card ${key === state.instrument ? "active" : ""}`;
         card.innerHTML = `
-            <span class="inst-emoji">${inst.emoji}</span>
+            <span class="inst-icon">${tunnerIcon(inst.icon)}</span>
             <span class="inst-name">${inst.name}</span>
             <span class="inst-meta">${inst.meta}</span>
         `;
@@ -298,6 +298,8 @@ function selectInstrument(key) {
     state.selectedStringIndex = 0;
     localStorage.setItem("tunner_instrument", key);
     headerInstrumentName.textContent = instruments[key].name;
+    const headerInstIcon = document.getElementById("headerInstIcon");
+    if (headerInstIcon) headerInstIcon.innerHTML = tunnerIcon(instruments[key].icon);
     renderInstrumentGrid();
     renderStrings();
 }
@@ -356,7 +358,7 @@ async function startTuner() {
 
         state.isListening = true;
         micBtn.classList.add("listening");
-        micIcon.textContent = "⏹️";
+        micIcon.innerHTML = tunnerIcon("stop");
         micLabel.textContent = "Detener Micrófono";
         headerDot.classList.add("listening");
         statusBadge.textContent = "Escuchando...";
@@ -384,7 +386,7 @@ function stopTuner() {
     }
 
     micBtn.classList.remove("listening");
-    micIcon.textContent = "🎙️";
+    micIcon.innerHTML = tunnerIcon("mic");
     micLabel.textContent = "Activar Micrófono";
     headerDot.classList.remove("listening");
     resetTunerDisplay();
@@ -531,10 +533,24 @@ function resetTunerDisplay() {
    INITIALIZE
 ===================================================== */
 
+function mountIcons() {
+    document.querySelectorAll("[data-icon]").forEach((el) => {
+        el.innerHTML = tunnerIcon(el.dataset.icon);
+    });
+}
+
+function registerOffline() {
+    if (!("serviceWorker" in navigator)) return;
+    if (location.protocol === "file:") return;
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
 function init() {
+    mountIcons();
     applyTheme(state.theme);
     applyAccent(state.accent);
     updateA4UI();
+    registerOffline();
 
     toleranceGroup.querySelectorAll(".seg-btn").forEach((b) => {
         b.classList.toggle("active", Number(b.dataset.tol) === state.tolerance);

@@ -6,14 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#07090e" id="meta-theme-color">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Tunner">
+    <meta name="description" content="Afinador de instrumentos. Funciona sin conexión.">
 
-    <title>Tunner | Afinador Móvil</title>
+    <title>Tunner | Afinador</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -36,12 +38,13 @@
         <header class="mobile-header">
             <div class="header-pill glass-pill">
                 <span class="header-dot" id="headerDot"></span>
+                <span class="header-inst-icon" id="headerInstIcon"></span>
                 <span class="header-instrument" id="headerInstrumentName">Guitarra</span>
             </div>
 
             <button class="theme-quick-btn glass-pill" id="quickThemeBtn" aria-label="Cambiar tema">
-                <span class="theme-icon-sun">☀️</span>
-                <span class="theme-icon-moon">🌙</span>
+                <span class="theme-icon-sun" data-icon="sun"></span>
+                <span class="theme-icon-moon" data-icon="moon"></span>
             </button>
         </header>
 
@@ -100,7 +103,7 @@
                 <div class="mic-dock">
                     <button class="mic-btn" id="micBtn" type="button">
                         <span class="mic-waves" aria-hidden="true"></span>
-                        <span class="mic-icon" id="micIcon">🎙️</span>
+                        <span class="mic-icon" id="micIcon" data-icon="mic"></span>
                         <span class="mic-label" id="micLabel">Activar Micrófono</span>
                     </button>
                 </div>
@@ -138,8 +141,8 @@
                             <span>Cambia entre modo oscuro y claro</span>
                         </div>
                         <div class="segmented-control" id="themeToggleGroup">
-                            <button type="button" class="seg-btn active" data-theme-val="dark">🌙 Oscuro</button>
-                            <button type="button" class="seg-btn" data-theme-val="light">☀️ Claro</button>
+                            <button type="button" class="seg-btn active" data-theme-val="dark"><span class="seg-ico" data-icon="moon"></span>Oscuro</button>
+                            <button type="button" class="seg-btn" data-theme-val="light"><span class="seg-ico" data-icon="sun"></span>Claro</button>
                         </div>
                     </div>
 
@@ -196,23 +199,24 @@
             <div class="nav-indicator" id="navIndicator"></div>
 
             <button type="button" class="bottom-nav-item active" data-page="tuner">
-                <span class="nav-icon">◉</span>
+                <span class="nav-icon" data-icon="tuner"></span>
                 <span class="nav-text">Afinador</span>
             </button>
 
             <button type="button" class="bottom-nav-item" data-page="instruments">
-                <span class="nav-icon">🎸</span>
+                <span class="nav-icon" data-icon="guitar"></span>
                 <span class="nav-text">Instrumentos</span>
             </button>
 
             <button type="button" class="bottom-nav-item" data-page="settings">
-                <span class="nav-icon">⚙️</span>
+                <span class="nav-icon" data-icon="settings"></span>
                 <span class="nav-text">Configuración</span>
             </button>
         </nav>
 
     </div>
 
+    <script src="assets/icons.js"></script>
     <script src="script.js"></script>
 </body>
 

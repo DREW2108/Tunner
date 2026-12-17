@@ -54,7 +54,7 @@ html, body {
     overflow: hidden;
     background-color: var(--bg-base);
     color: var(--text-primary);
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
     transition: background-color 0.5s var(--spring), color 0.4s ease;
     user-select: none;
 }
@@ -210,6 +210,13 @@ body.in-tune .tuner-stage {
     letter-spacing: -0.01em;
 }
 
+.header-inst-icon {
+    width: 16px;
+    height: 16px;
+    display: grid;
+    color: var(--text-primary);
+}
+
 .header-dot {
     width: 8px;
     height: 8px;
@@ -240,9 +247,15 @@ body.in-tune .header-dot.listening {
     display: grid;
     place-items: center;
     cursor: pointer;
-    font-size: 1.05rem;
     color: var(--text-primary);
     transition: transform 0.25s var(--bounce);
+}
+
+.theme-icon-sun,
+.theme-icon-moon {
+    width: 18px;
+    height: 18px;
+    display: block;
 }
 
 .theme-quick-btn:active {
@@ -384,7 +397,7 @@ body.in-tune .note-ring-pulse {
 }
 
 .note-letter {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
     font-size: 3.4rem;
     font-weight: 700;
     line-height: 1;
@@ -397,7 +410,7 @@ body.in-tune .note-letter {
 }
 
 .note-octave {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
     font-size: 1.25rem;
     font-weight: 600;
     color: var(--text-secondary);
@@ -407,7 +420,7 @@ body.in-tune .note-letter {
 }
 
 .freq-readout {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
     font-size: 0.95rem;
     font-weight: 500;
     color: var(--text-secondary);
@@ -542,7 +555,7 @@ body.in-tune .meter-needle {
 }
 
 .string-chip-note {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
     font-size: 1.05rem;
     font-weight: 700;
 }
@@ -569,7 +582,7 @@ body.in-tune .meter-needle {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     color: #ffffff;
-    font-family: 'DM Sans', sans-serif;
+    font-family: inherit;
     font-size: 1rem;
     font-weight: 700;
     display: flex;
@@ -618,7 +631,7 @@ body.in-tune .meter-needle {
 }
 
 .page-intro h2 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
     font-size: 1.55rem;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -664,13 +677,18 @@ body.in-tune .meter-needle {
     box-shadow: 0 14px 30px rgba(var(--accent-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-.inst-emoji {
-    font-size: 1.75rem;
-    line-height: 1;
+.inst-icon {
+    width: 42px;
+    height: 42px;
+    color: var(--text-primary);
+}
+
+.inst-card.active .inst-icon {
+    color: var(--accent);
 }
 
 .inst-name {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
     font-size: 1.02rem;
     font-weight: 700;
 }
@@ -739,7 +757,16 @@ body.in-tune .meter-needle {
     padding: 7px 12px;
     border-radius: 10px;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     transition: all 0.25s var(--spring);
+}
+
+.seg-ico {
+    width: 14px;
+    height: 14px;
+    display: block;
 }
 
 .seg-btn.active {
@@ -805,7 +832,7 @@ body.in-tune .meter-needle {
 }
 
 #a4Display {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
     font-weight: 700;
     font-size: 0.95rem;
     min-width: 32px;
@@ -877,8 +904,28 @@ body.in-tune .meter-needle {
 }
 
 .nav-icon {
-    font-size: 1.15rem;
-    line-height: 1;
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+.mic-icon {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+.ico {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
 }
 
 .nav-text {
