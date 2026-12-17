@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e" id="meta-theme-color">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tunner">
+
+    <title>Tunner | Afinador Móvil</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LIQUID GLASS AMBIENT BACKGROUND -->
+    <div class="liquid-bg" aria-hidden="true">
+        <div class="liquid-orb orb-1"></div>
+        <div class="liquid-orb orb-2"></div>
+        <div class="liquid-orb orb-3"></div>
+    </div>
+
+    <!-- FULL-SCREEN GREEN IN-TUNE GLOW OVERLAY -->
+    <div class="in-tune-screen-glow" id="inTuneScreenGlow" aria-hidden="true"></div>
+
+    <div class="mobile-shell">
+
+        <!-- COMPACT MOBILE HEADER -->
+        <header class="mobile-header">
+            <div class="header-pill glass-pill">
+                <span class="header-dot" id="headerDot"></span>
+                <span class="header-instrument" id="headerInstrumentName">Guitarra</span>
+            </div>
+
+            <button class="theme-quick-btn glass-pill" id="quickThemeBtn" aria-label="Cambiar tema">
+                <span class="theme-icon-sun">☀️</span>
+                <span class="theme-icon-moon">🌙</span>
+            </button>
+        </header>
+
+        <!-- MAIN SCROLLABLE / VIEWPORT CONTENT -->
+        <main class="mobile-main">
+
+            <!-- ================= PAGE 1: AFINADOR ================= -->
+            <section class="page active" id="tuner">
+
+                <!-- TUNER DIAL CARD -->
+                <div class="tuner-stage glass-card" id="tunerStage">
+
+                    <!-- Cents & Status Pill -->
+                    <div class="tuner-status-row">
+                        <span class="status-badge" id="statusBadge">Toca una cuerda</span>
+                        <span class="cents-pill" id="centsDisplay">0 cents</span>
+                    </div>
+
+                    <!-- Big Note Display -->
+                    <div class="note-hero">
+                        <div class="note-ring" id="noteRing">
+                            <div class="note-ring-pulse"></div>
+                            <span class="note-letter" id="noteLetter">--</span>
+                            <span class="note-octave" id="noteOctave"></span>
+                        </div>
+                        <div class="freq-readout" id="freqDisplay">0.0 Hz</div>
+                    </div>
+
+                    <!-- Liquid Glass Tuning Meter -->
+                    <div class="meter-wrapper">
+                        <div class="meter-labels">
+                            <span>♭ Bemol</span>
+                            <span class="meter-center-label">Afinado</span>
+                            <span>♯ Sostenido</span>
+                        </div>
+                        <div class="meter-track">
+                            <div class="meter-sweet-spot"></div>
+                            <div class="meter-center-tick"></div>
+                            <div class="meter-needle" id="meterNeedle"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tuning Advice -->
+                    <p class="tuning-advice" id="tuningAdvice">Activa el micrófono para comenzar</p>
+
+                </div>
+
+                <!-- STRING SELECTOR STRIP -->
+                <div class="strings-section">
+                    <div class="strings-strip" id="stringsStrip">
+                        <!-- Rendered dynamically by script.js -->
+                    </div>
+                </div>
+
+                <!-- MICROPHONE ACTION BUTTON -->
+                <div class="mic-dock">
+                    <button class="mic-btn" id="micBtn" type="button">
+                        <span class="mic-waves" aria-hidden="true"></span>
+                        <span class="mic-icon" id="micIcon">🎙️</span>
+                        <span class="mic-label" id="micLabel">Activar Micrófono</span>
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- ================= PAGE 2: INSTRUMENTOS ================= -->
+            <section class="page" id="instruments">
+
+                <div class="page-intro">
+                    <h2>Instrumentos</h2>
+                    <p>Elige tu instrumento para afinar</p>
+                </div>
+
+                <div class="instrument-grid" id="instrumentGrid">
+                    <!-- Rendered dynamically by script.js -->
+                </div>
+
+            </section>
+
+            <!-- ================= PAGE 3: CONFIGURACIÓN ================= -->
+            <section class="page" id="settings">
+
+                <div class="page-intro">
+                    <h2>Configuración</h2>
+                    <p>Personaliza tu afinador</p>
+                </div>
+
+                <div class="settings-list">
+
+                    <!-- Tema Claro / Oscuro -->
+                    <div class="setting-card glass-card">
+                        <div class="setting-info">
+                            <strong>Apariencia</strong>
+                            <span>Cambia entre modo oscuro y claro</span>
+                        </div>
+                        <div class="segmented-control" id="themeToggleGroup">
+                            <button type="button" class="seg-btn active" data-theme-val="dark">🌙 Oscuro</button>
+                            <button type="button" class="seg-btn" data-theme-val="light">☀️ Claro</button>
+                        </div>
+                    </div>
+
+                    <!-- Color de la Interfaz -->
+                    <div class="setting-card glass-card setting-card-col">
+                        <div class="setting-info">
+                            <strong>Color de la interfaz</strong>
+                            <span>Elige el color principal de los controles</span>
+                        </div>
+                        <div class="color-swatches" id="colorSwatches">
+                            <button type="button" class="swatch active" data-color="#38bdf8" style="--swatch:#38bdf8" aria-label="Azul Cielo"></button>
+                            <button type="button" class="swatch" data-color="#a855f7" style="--swatch:#a855f7" aria-label="Violeta"></button>
+                            <button type="button" class="swatch" data-color="#f43f5e" style="--swatch:#f43f5e" aria-label="Rosa Coral"></button>
+                            <button type="button" class="swatch" data-color="#f59e0b" style="--swatch:#f59e0b" aria-label="Ámbar"></button>
+                            <button type="button" class="swatch" data-color="#10b981" style="--swatch:#10b981" aria-label="Esmeralda"></button>
+                            <button type="button" class="swatch" data-color="#6366f1" style="--swatch:#6366f1" aria-label="Índigo"></button>
+                        </div>
+                    </div>
+
+                    <!-- Referencia A4 -->
+                    <div class="setting-card glass-card">
+                        <div class="setting-info">
+                            <strong>Referencia A4</strong>
+                            <span id="a4ValueLabel">440 Hz (Estándar)</span>
+                        </div>
+                        <div class="a4-stepper">
+                            <button type="button" class="stepper-btn" id="a4Minus">−</button>
+                            <span id="a4Display">440</span>
+                            <button type="button" class="stepper-btn" id="a4Plus">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Sensibilidad / Tolerancia -->
+                    <div class="setting-card glass-card">
+                        <div class="setting-info">
+                            <strong>Tolerancia de afinación</strong>
+                            <span>Margen en cents para marcar verde</span>
+                        </div>
+                        <div class="segmented-control" id="toleranceGroup">
+                            <button type="button" class="seg-btn" data-tol="3">±3</button>
+                            <button type="button" class="seg-btn active" data-tol="5">±5</button>
+                            <button type="button" class="seg-btn" data-tol="10">±10</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- BOTTOM LIQUID GLASS NAVIGATION BAR -->
+        <nav class="bottom-nav glass-dock" aria-label="Navegación principal">
+            <div class="nav-indicator" id="navIndicator"></div>
+
+            <button type="button" class="bottom-nav-item active" data-page="tuner">
+                <span class="nav-icon">◉</span>
+                <span class="nav-text">Afinador</span>
+            </button>
+
+            <button type="button" class="bottom-nav-item" data-page="instruments">
+                <span class="nav-icon">🎸</span>
+                <span class="nav-text">Instrumentos</span>
+            </button>
+
+            <button type="button" class="bottom-nav-item" data-page="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Configuración</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
