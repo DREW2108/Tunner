@@ -10,6 +10,8 @@ Cada vez que se actualiza la rama `main`, GitHub compila automáticamente la apl
 
 Abre el enlace desde el teléfono, descarga `Tunner.apk` y pulsa el archivo para instalarlo. Si Android lo solicita, permite temporalmente que el navegador instale aplicaciones desconocidas. La aplicación necesita permiso de micrófono para afinar.
 
+La app Android usa el origen seguro HTTPS local de Capacitor y declara los permisos de grabación y audio que necesita el WebView. Si Android todavía muestra el error anterior, instala el APK recién compilado desde el enlace de arriba; si ya tenías una compilación debug, desinstálala primero. Después, comprueba en **Ajustes → Apps → Tunner → Permisos → Micrófono** que esté permitido y que el control global de acceso al micrófono del teléfono esté activado.
+
 Cada compilación aumenta el número de versión. La primera descarga estará disponible cuando termine el flujo **Crear APK Android** en la pestaña **Actions** del repositorio. Para descargar sin iniciar sesión, el repositorio debe ser público; si es privado, GitHub pedirá autenticación.
 
 ### Permitir actualizaciones sin desinstalar

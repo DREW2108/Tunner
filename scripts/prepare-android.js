@@ -9,10 +9,19 @@ if (!fs.existsSync(manifestPath)) {
 }
 
 let manifest = fs.readFileSync(manifestPath, "utf8");
-const permission = '<uses-permission android:name="android.permission.RECORD_AUDIO" />';
+const permissions = [
+    "android.permission.RECORD_AUDIO",
+    "android.permission.MODIFY_AUDIO_SETTINGS"
+];
 
-if (!manifest.includes(permission)) {
-    manifest = manifest.replace(/(<manifest\b[^>]*>)/, `$1\n    ${permission}`);
+for (const permissionName of permissions) {
+    const permission = `<uses-permission android:name="${permissionName}" />`;
+    if (!manifest.includes(permission)) {
+        manifest = manifest.replace(/(<manifest\b[^>]*>)/, `$1\n    ${permission}`);
+    }
+}
+
+if (manifest !== fs.readFileSync(manifestPath, "utf8")) {
     fs.writeFileSync(manifestPath, manifest);
 }
 

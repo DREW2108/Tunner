@@ -332,7 +332,9 @@ function renderStrings() {
 
 async function startTuner() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        tuningAdvice.textContent = "Tu navegador no soporta micrófono.";
+        tuningAdvice.textContent = window.isSecureContext
+            ? "Este navegador no permite acceder al micrófono. Actualiza Android System WebView o Chrome."
+            : "El micrófono requiere conexión segura. Instala y abre la aplicación Android, no el archivo web.";
         return;
     }
 
@@ -366,7 +368,19 @@ async function startTuner() {
 
         detectPitch();
     } catch (err) {
-        tuningAdvice.textContent = "Permiso de micrófono denegado o requiere HTTPS.";
+        console.error("No se pudo iniciar el micrófono:", err);
+
+        if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
+            tuningAdvice.textContent = "Android bloqueó el micrófono. En Ajustes > Apps > Tunner > Permisos, permite el micrófono y vuelve a intentar.";
+        } else if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
+            tuningAdvice.textContent = "No se encontró un micrófono disponible en este dispositivo.";
+        } else if (err.name === "NotReadableError" || err.name === "TrackStartError") {
+            tuningAdvice.textContent = "No se pudo abrir el micrófono. Cierra otras apps que lo estén usando e inténtalo de nuevo.";
+        } else if (err.name === "SecurityError" || !window.isSecureContext) {
+            tuningAdvice.textContent = "El micrófono requiere HTTPS. Abre la app Android instalada y actualizada.";
+        } else {
+            tuningAdvice.textContent = `No se pudo activar el micrófono (${err.name || "error"}). Revisa los permisos de Tunner en Ajustes de Android.`;
+        }
     }
 }
 

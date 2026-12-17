@@ -2,6 +2,10 @@
   "appId": "com.drew2108.tunner",
   "appName": "Tunner",
   "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost"
+  },
   "android": {
     "allowMixedContent": false
   }
