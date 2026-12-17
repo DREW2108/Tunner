@@ -1,0 +1,8 @@
+{
+  "appId": "com.drew2108.tunner",
+  "appName": "Tunner",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

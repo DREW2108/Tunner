@@ -1,0 +1,23 @@
+{
+  "name": "tunner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Afinador de instrumentos Tunner",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:prepare": "node scripts/prepare-android.js",
+    "android:web": "node scripts/sync-www.js",
+    "android:signing": "node scripts/configure-android-signing.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  },
+  "overrides": {
+    "tar": "^8.1.9"
+  }
+}
